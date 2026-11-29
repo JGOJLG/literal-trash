@@ -35,6 +35,24 @@ export default function Awards() {
 
   const category = CATEGORIES[step];
 
+  // Remember who's voting on this device (shared with the home page).
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('lt-me');
+      if (saved) setMemberId(saved);
+    } catch {}
+  }, []);
+
+  function chooseMember(id: string) {
+    setMemberId(id);
+    try {
+      if (id) localStorage.setItem('lt-me', id);
+    } catch {}
+    // Jump to the first award this person hasn't voted on yet.
+    const firstOpen = CATEGORIES.findIndex((c) => !votes.some((v) => v.category === c.key && v.member_id === id));
+    setStep(firstOpen === -1 ? CATEGORIES.length - 1 : firstOpen);
+  }
+
   async function load() {
     if (!supabase) return;
     const [memberRes, bookRes, voteRes] = await Promise.all([
@@ -99,9 +117,12 @@ export default function Awards() {
 
   async function resetAwards() {
     if (!supabase) return;
-    if (!window.confirm('Reset all 2026 Trashies votes and start over?')) return;
+    if (!window.confirm('Reset all ' + YEAR + ' Trashies votes and start over? (host only)')) return;
+    const password = window.prompt('Host password (the admin password):');
+    if (!password) return;
     setSaving(true);
-    const response = await supabase.rpc('literal_trash_reset_awards', { p_year: YEAR });
+    const response = await supabase.rpc('literal_trash_admin_reset_awards', { admin_password: password, p_year: YEAR });
+    if (response.error) window.alert(/password/i.test(response.error.message) ? 'That host password isn’t right.' : response.error.message);
     if (!response.error) {
       setVotes([]);
       setStep(0);
@@ -125,7 +146,7 @@ export default function Awards() {
         <p>Vote live. See what everyone thinks. Crown the winners.</p>
         <div className="joinBox">
           <label>Who are you?</label>
-          <select value={memberId} onChange={(event) => setMemberId(event.target.value)}>
+          <select value={memberId} onChange={(event) => chooseMember(event.target.value)}>
             <option value="">Select your name</option>
             {members.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
           </select>
@@ -138,7 +159,7 @@ export default function Awards() {
 
   return <main className="liveAwards">
     <header className="liveGameHeader">
-      <button onClick={() => setMemberId('')}>{me?.name}</button>
+      <button onClick={() => chooseMember('')}>{me?.name}</button>
       <div className="liveHeaderActions">
         <span><b>{step + 1}</b> / {CATEGORIES.length}</span>
         <button className="resetAwardsButton" onClick={() => { void resetAwards(); }}>Reset</button>
