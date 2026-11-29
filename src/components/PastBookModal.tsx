@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { saveScore } from '@/lib/scores';
-import { overall, verdict, type Book, type Post } from '@/lib/types';
+import { overall, type Book, type Post } from '@/lib/types';
 import { useClub, WhoAmI } from './ClubProvider';
 import ScoreSlider from './ScoreSlider';
 

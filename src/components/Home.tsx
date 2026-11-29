@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, CalendarDays, Crown, LockKeyhole, Sparkles } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { saveScore } from '@/lib/scores';
-import { monthYear, overall, thumb, verdict, type Book } from '@/lib/types';
+import { monthYear, overall, thumb, type Book } from '@/lib/types';
 import { useClub, WhoAmI } from './ClubProvider';
 import RecommendationWheel from './RecommendationWheel';
 import MyRatings from './MyRatings';
@@ -172,7 +172,6 @@ export default function Home() {
                 </div>
               </div>
               <p className="muted">
-                {current.rating_count ? `${verdict(clubOverall).label} · ` : ''}
                 {current.rating_count || 0} rating{current.rating_count === 1 ? '' : 's'} and counting
               </p>
             </div>
@@ -213,7 +212,6 @@ export default function Home() {
               <div className="rateVerdict" aria-live="polite">
                 <div>
                   <strong>{mine.toFixed(2)}</strong>
-                  <span>{verdict(mine).label}</span>
                 </div>
                 {current.rating_count > 0 && (
                   <small className="vsClub">
