@@ -51,7 +51,7 @@ export default function MyRatings() {
       return;
     }
     confetti(e.clientX, e.clientY);
-    toast('Added to your bookshelf', verdict(overall(hook, story)).emoji);
+    toast('Added to your bookshelf');
     setAddBook('');
     void refresh('scores');
     void refresh('books');
@@ -80,7 +80,7 @@ export default function MyRatings() {
                 {mine.length > 0 && (
                   <small className="shelfAvg">
                     {' '}
-                    · you average {avg.toFixed(2)} {verdict(avg).emoji}
+                    · you average {avg.toFixed(2)}
                   </small>
                 )}
               </h4>
@@ -124,7 +124,7 @@ export default function MyRatings() {
                         Story <strong>{Number(score.story_score).toFixed(1)}</strong>
                       </span>
                       <span className="personalOverall">
-                        <Star size={13} /> {verdict(o).emoji} <strong>{o.toFixed(2)}</strong>
+                        <Star size={13} /> Overall <strong>{o.toFixed(2)}</strong>
                       </span>
                     </div>
                   </div>

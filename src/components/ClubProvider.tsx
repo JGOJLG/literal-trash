@@ -2,7 +2,7 @@
 
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { BOOK_COLS, POST_COLS, REC_COLS, SCORE_COLS, WHEEL_COLS, overall, verdict, type ClubData, type Score } from '@/lib/types';
+import { BOOK_COLS, POST_COLS, REC_COLS, SCORE_COLS, WHEEL_COLS, overall, type ClubData, type Score } from '@/lib/types';
 
 type Toast = { id: number; text: string; emoji?: string };
 
@@ -168,7 +168,7 @@ export default function ClubProvider({ initial, children }: { initial: ClubData;
         const row = payload.new as Partial<Score> | undefined;
         if (row && row.member_id && row.member_id !== meRef.current && payload.eventType !== 'DELETE') {
           const o = overall(row.hook_score || 0, row.story_score || 0);
-          toast(`${nameOf(row)} just rated it ${o.toFixed(1)}`, verdict(o).emoji);
+          toast(`${nameOf(row)} just rated it ${o.toFixed(1)}`);
         }
       })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'literal_trash_board_posts' }, (payload) => {

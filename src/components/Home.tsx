@@ -93,7 +93,7 @@ export default function Home() {
     }
     const o = overall(hook, story);
     confetti(e.clientX, e.clientY);
-    toast(updated ? `Updated! You gave it ${o.toFixed(1)}` : `Scored! You gave it ${o.toFixed(1)}`, verdict(o).emoji);
+    toast(updated ? `Updated! You gave it ${o.toFixed(1)}` : `Scored! You gave it ${o.toFixed(1)}`);
     void refresh('scores');
     void refresh('books');
   }
@@ -143,7 +143,7 @@ export default function Home() {
           <div className="glass heroBook">
             {current.cover_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img className="cover float" src={current.cover_url} alt={`${current.title} book cover`} width={420} height={630} loading="eager" fetchPriority="high" decoding="async" />
+              <img className="cover float" src={current.cover_url} alt={`${current.title} book cover`} loading="eager" fetchPriority="high" decoding="async" />
             ) : (
               <div className="cover float coverFallback">BOOK COVER</div>
             )}
@@ -172,7 +172,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="muted">
-                {current.rating_count ? `${verdict(clubOverall).emoji} ${verdict(clubOverall).label} · ` : ''}
+                {current.rating_count ? `${verdict(clubOverall).label} · ` : ''}
                 {current.rating_count || 0} rating{current.rating_count === 1 ? '' : 's'} and counting
               </p>
             </div>
@@ -211,9 +211,6 @@ export default function Home() {
             <ScoreSlider label="Story Score" hint="Was the story actually good, or were we just entertained?" value={story} onChange={setStory} />
             <div className="rateFooter">
               <div className="rateVerdict" aria-live="polite">
-                <span className="rateVerdictEmoji" key={verdict(mine).emoji}>
-                  {verdict(mine).emoji}
-                </span>
                 <div>
                   <strong>{mine.toFixed(2)}</strong>
                   <span>{verdict(mine).label}</span>
@@ -261,7 +258,7 @@ export default function Home() {
                         <div className="voterNumber">Reader #{i + 1}</div>
                       </div>
                       <div className="overallBadge">
-                        <span>{verdict(o).emoji}</span>
+                        <span>Overall</span>
                         <strong>{o.toFixed(2)}</strong>
                       </div>
                     </div>
@@ -322,7 +319,7 @@ export default function Home() {
                   <div className="pastTop">
                     {book.cover_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={thumb(book.cover_url)!} alt={`${book.title} book cover`} className="miniCover" width={84} height={126} loading="lazy" decoding="async" />
+                      <img src={thumb(book.cover_url)!} alt={`${book.title} book cover`} className="miniCover" loading="lazy" decoding="async" />
                     ) : (
                       <div className="miniCover coverFallback">PAST READ</div>
                     )}
@@ -336,7 +333,7 @@ export default function Home() {
                     <span className="chip">Hook {Number(book.hook_avg).toFixed(2)}</span>
                     <span className="chip">Story {Number(book.story_avg).toFixed(2)}</span>
                     <span className="chip chipHot">
-                      {verdict(o).emoji} {o.toFixed(2)}
+                      Overall {o.toFixed(2)}
                     </span>
                   </div>
                 </button>

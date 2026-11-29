@@ -66,7 +66,7 @@ export default function PastBookModal({ book, onClose }: { book: Book; onClose: 
       return;
     }
     confetti(e.clientX, e.clientY);
-    toast('Your score is saved', verdict(overall(hook, story)).emoji);
+    toast('Your score is saved');
     void refresh('scores');
     void refresh('books');
   }
@@ -89,7 +89,7 @@ export default function PastBookModal({ book, onClose }: { book: Book; onClose: 
               <span className="chip">Hook {Number(live.hook_avg).toFixed(2)}</span>
               <span className="chip">Story {Number(live.story_avg).toFixed(2)}</span>
               <span className="chip chipHot">
-                {verdict(o).emoji} {o.toFixed(2)} · {verdict(o).label}
+                Overall {o.toFixed(2)}
               </span>
             </div>
           </div>
@@ -104,13 +104,12 @@ export default function PastBookModal({ book, onClose }: { book: Book; onClose: 
                   return (
                     <div className={`personScore ${s.member_id === me?.id ? 'personMe' : ''}`} key={s.id}>
                       <strong>
-                        {i === 0 ? '👑 ' : ''}
-                        {s.display_name}
+                                                {s.display_name}
                       </strong>
                       <span>Hook {Number(s.hook_score).toFixed(1)}</span>
                       <span>Story {Number(s.story_score).toFixed(1)}</span>
                       <span>
-                        {verdict(so).emoji} {so.toFixed(2)}
+                        Overall {so.toFixed(2)}
                       </span>
                     </div>
                   );

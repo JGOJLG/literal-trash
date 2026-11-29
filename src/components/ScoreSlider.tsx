@@ -1,8 +1,6 @@
 'use client';
 
-import { verdict } from '@/lib/types';
-
-/** A 0–5 slider whose track fills and whose emoji reacts as you drag. */
+/** A 0–5 slider whose track fills as you drag. */
 export default function ScoreSlider({
   label,
   hint,
@@ -16,14 +14,13 @@ export default function ScoreSlider({
   onChange: (v: number) => void;
   compact?: boolean;
 }) {
-  const v = verdict(value);
   const pct = (value / 5) * 100;
   return (
     <div className={compact ? 'scoreSlider scoreSliderCompact' : 'scoreSlider'}>
       <div className="scoreSliderTop">
         <span>{label}</span>
         <strong>
-          <em key={v.emoji}>{v.emoji}</em> {value.toFixed(1)}
+          {value.toFixed(1)}
         </strong>
       </div>
       <input
